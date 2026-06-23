@@ -1,0 +1,13 @@
+{
+  "name": "taiwu-baixiaoce",
+  "version": "1.0.0",
+  "description": "《太吾绘卷》百晓册 Wiki 浏览器",
+  "private": true,
+  "scripts": {
+    "start": "node generate-sidebar.js && node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

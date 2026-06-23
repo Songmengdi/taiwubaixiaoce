@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>太吾绘卷 · 百晓册</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+
+  <style>
+    /* ── Light wiki theme overrides ── */
+    :root {
+      --theme-color: #42b983;
+      --theme-color-light: #e8f5e9;
+      --text-color-base: #2c3e50;
+      --text-color-secondary: #5a6a7a;
+      --border-color: #eaecef;
+      --bg-color: #ffffff;
+      --sidebar-width: 300px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #f8f9fa;
+      border-right: 1px solid var(--border-color);
+    }
+    .sidebar-nav li {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    .sidebar-nav li > p {
+      display: inline;
+      margin: 0;
+    }
+    .sidebar-nav li > strong {
+      font-weight: 600;
+      color: #555;
+    }
+    .sidebar-nav a {
+      color: #4a6a8a;
+    }
+    .sidebar-nav a:hover {
+      color: var(--theme-color);
+    }
+    .sidebar-nav .active > a {
+      color: var(--theme-color);
+      font-weight: 600;
+      border-right: 3px solid var(--theme-color);
+    }
+    /* Inline layout for items with toggle arrows */
+    .sidebar-nav li.has-child > .toggle-arrow,
+    .sidebar-nav li.has-child > strong,
+    .sidebar-nav li.has-child > p,
+    .sidebar-nav li.has-child > a {
+      display: inline;
+      vertical-align: middle;
+    }
+
+    /* Main content */
+    .markdown-section {
+      max-width: 860px;
+      padding: 0 32px;
+    }
+    .markdown-section h1 {
+      font-size: 28px;
+      border-bottom: 2px solid #eaecef;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .markdown-section h2 { font-size: 22px; margin-top: 28px; }
+    .markdown-section h3 { font-size: 18px; margin-top: 20px; }
+    .markdown-section p  { font-size: 15px; line-height: 1.8; }
+    .markdown-section blockquote {
+      border-left: 4px solid var(--theme-color);
+      background: #f0faf3;
+      padding: 8px 16px;
+      color: #555;
+    }
+    .markdown-section table {
+      display: table;
+      border-collapse: collapse;
+      width: 100%;
+      margin: 16px 0;
+    }
+    .markdown-section th, .markdown-section td {
+      border: 1px solid #dfe2e5;
+      padding: 8px 12px;
+    }
+    .markdown-section th {
+      background: #f6f8fa;
+      font-weight: 600;
+    }
+    .markdown-section tr:nth-child(even) td {
+      background: #fafbfc;
+    }
+    .markdown-section a {
+      color: #2980b9;
+      text-decoration: none;
+    }
+    .markdown-section a:hover {
+      text-decoration: underline;
+    }
+    .markdown-section code {
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 13px;
+      color: #e74c3c;
+    }
+    .markdown-section pre {
+      background: #f6f8fa;
+      border: 1px solid #e1e4e8;
+    }
+    .markdown-section pre code {
+      color: #333;
+      background: none;
+    }
+    .markdown-section hr {
+      border: none;
+      border-top: 1px solid #eaecef;
+      margin: 24px 0;
+    }
+    .markdown-section img {
+      max-width: 100%;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* Keep original span colors from the wiki */
+    .markdown-section span {
+      color: inherit;
+    }
+
+    /* Search */
+    .search input {
+      border: 1px solid #ddd !important;
+      border-radius: 8px !important;
+      padding: 8px 12px !important;
+      font-size: 14px !important;
+    }
+    .search input:focus {
+      border-color: var(--theme-color) !important;
+      box-shadow: 0 0 0 3px rgba(66,185,131,0.15) !important;
+    }
+
+    /* Top name / logo area */
+    .app-name-link {
+      font-size: 18px !important;
+      font-weight: 700 !important;
+      color: #2c3e50 !important;
+    }
+
+    /* Cover / landing page */
+    .cover {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 100%) !important;
+    }
+
+    /* ── Collapsible sidebar ─────── */
+    .sidebar-nav ul {
+      padding-left: 16px;
+    }
+    .sidebar-nav ul.collapsed {
+      display: none;
+    }
+    .sidebar-nav li.has-child {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sidebar-nav li.has-child > ul {
+      flex-basis: 100%;
+    }
+    .sidebar-nav li.has-child > a {
+      cursor: pointer;
+    }
+    .sidebar-nav .toggle-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .sidebar-nav .toggle-arrow svg {
+      display: block;
+      width: 12px;
+      height: 12px;
+      transition: transform 0.2s ease;
+      color: #aaa;
+    }
+    .sidebar-nav li.has-child.expanded > .toggle-arrow svg {
+      transform: rotate(90deg);
+      color: #666;
+    }
+    .sidebar-nav li.has-child:hover > .toggle-arrow svg {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">加载中…</div>
+
+  <script>
+    window.$docsify = {
+      // ── Site info ──────────────────
+      name: '太吾绘卷百晓册',
+      nameLink: '/',
+      homepage: '主页/主页/主页/主页-主页-主页.md',
+
+      // ── Sidebar ────────────────────
+      loadSidebar: '_sidebar.md',
+      subMaxLevel: 3,
+      auto2top: true,
+
+      // ── Search ─────────────────────
+      search: {
+        placeholder: '搜索百科…',
+        noData: '无结果',
+        depth: 4,
+        maxAge: 86400000
+      },
+
+      // ── Router ─────────────────────
+      // hash mode (default) — no server fallback needed
+
+      // ── Display ────────────────────
+      maxLevel: 4,
+      notFoundPage: true,
+      formatUpdated: '{YYYY}/{MM}/{DD}',
+
+      // ── Collapsible sidebar plugin ─
+      plugins: [
+        function (hook) {
+          // SVG chevron-right icon
+          const svgArrow = '<svg width="14" height="14" viewBox="0 0 12 12" fill="none"><path d="M4.5 2.5L8 6L4.5 9.5" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+          // Event delegation: one listener on sidebar-nav for all clicks
+          function setupClickHandler(nav) {
+            if (nav.dataset.clickReady) return;
+            nav.dataset.clickReady = '1';
+            nav.addEventListener('click', function (e) {
+              const li = e.target.closest('li.has-child');
+              if (!li) return;
+              if (e.target.closest('a')) return;  // links navigate
+
+              // Find direct child ul
+              let childUl = null;
+              for (const c of li.children) {
+                if (c.tagName === 'UL') { childUl = c; break; }
+              }
+              if (!childUl) return;
+
+              e.stopPropagation();
+              const collapsed = childUl.classList.toggle('collapsed');
+              li.classList.toggle('expanded', !collapsed);
+            });
+          }
+
+          function initSidebar() {
+            const nav = document.querySelector('.sidebar-nav');
+            if (!nav) return;
+            setupClickHandler(nav);
+
+            // Add arrows to <li> that don't have them yet
+            nav.querySelectorAll('li').forEach(li => {
+              if (li.querySelector(':scope > .toggle-arrow')) return;
+
+              let childUl = null;
+              for (const child of li.children) {
+                if (child.tagName === 'UL') { childUl = child; break; }
+              }
+              if (!childUl) return;
+
+              li.classList.add('has-child');
+              // Only add collapsed if not already expanded by previous navigation
+              if (!li.classList.contains('expanded')) {
+                childUl.classList.add('collapsed');
+              }
+
+              const arrow = document.createElement('span');
+              arrow.className = 'toggle-arrow';
+              arrow.innerHTML = svgArrow;
+              li.insertBefore(arrow, li.firstChild);
+            });
+
+            // Auto-expand ancestors of the active link
+            expandActivePath(nav);
+          }
+
+          function expandActivePath(nav) {
+            // Try .active class first
+            let active = nav.querySelector('a.active');
+
+            // Fallback: match current route hash
+            if (!active) {
+              const route = (window.location.hash || '').replace(/^#/, '').replace(/\/$/, '');
+              if (route) {
+                nav.querySelectorAll('a').forEach(a => {
+                  const href = (a.getAttribute('href') || '').replace(/\.md$/, '').replace(/\/$/, '');
+                  if (href === route) active = a;
+                });
+              }
+            }
+
+            if (!active) return;
+
+            let el = active.closest('ul');
+            while (el && el !== nav) {
+              el.classList.remove('collapsed');
+              const parentLi = el.closest('li');
+              if (parentLi) parentLi.classList.add('expanded');
+              el = parentLi ? parentLi.closest('ul') : null;
+            }
+          }
+
+          // Run on each page render
+          hook.doneEach(function () {
+            initSidebar();
+            // Retry for async sidebar loading + delayed .active class update
+            let retries = 0;
+            const tid = setInterval(function () {
+              initSidebar();
+              if (++retries >= 5) clearInterval(tid);
+            }, 150);
+            setTimeout(function () { clearInterval(tid); }, 1200);
+          });
+        }
+      ],
+    };
+  </script>
+
+  <!-- Docsify core -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <!-- Docsify search plugin -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <!-- Docsify emoji plugin (for fun) -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/emoji.min.js"></script>
+</body>
+</html>
